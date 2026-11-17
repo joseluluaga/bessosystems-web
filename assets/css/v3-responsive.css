@@ -133,3 +133,22 @@
     box-shadow: inset 2px 0 0 var(--accent);
   }
 }
+
+/* ---- Home (ES) ---- */
+@media (max-width: 820px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-ctas a {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .close-cta {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,186 +1,176 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BESSÓ Systems — Home</title>
+<title>BESSÓ Systems — Ingeniería industrial de procesos</title>
+<meta name="description" content="Ingeniería industrial para optimizar procesos, calidad y desempeño operativo: diagnóstico en planta, estandarización y datos de gestión.">
 <link rel="stylesheet" href="assets/css/v3-style.css">
 </head>
 <body>
 
-<!-- top bar -->
+<!-- top bar — secondary pages are in English (hreflang) -->
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./">BESSÓ <span>Systems</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
-    <nav class="nav" id="primary-nav" aria-label="Primary">
-      <a href="cases/">Cases</a><a href="knowledge/">Knowledge</a><a href="Lab/">Lab</a>
-      <a href="toolbox/">Toolbox</a><a href="about/">About</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-label-open="Cerrar" data-label-closed="Menú" hidden><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menú</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a><a href="#trayectoria">Trayectoria</a><a href="#metodo">Método</a>
+      <a href="#recursos">Recursos</a><a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
-<!-- HERO — opaque -->
-<section class="hero">
+<main>
+
+<!-- PORTADA — typographic, no photo -->
+<section class="hero" aria-labelledby="h-portada">
   <div class="wrap">
     <div class="hero-cols">
 
       <div>
-        <p class="eyebrow">Process engineering · <b>by Facundo Luluaga</b></p>
-        <h1>People don't resist change.<br><span class="dim">They resist changing what they can't&nbsp;see.</span></h1>
-        <p class="lede">Most industrial projects aren't lost on the technology. They're lost on an operation nobody can fully see — and a change that gets handed down on top of it.</p>
-
-        <!-- research chart: what actually drives manufacturing tech adoption -->
-        <figure class="hero-chart" aria-label="Bar chart showing factor weights for manufacturing technology adoption">
-          <figcaption class="hero-chart-title mono">What drives technology adoption in manufacturing</figcaption>
-          <svg viewBox="0 0 640 174" role="img"
-               aria-label="Four horizontal bars. Strategy 21.3%, Org Culture 21.0%, Management 20.9%, Technology 19.0% — technology ranks last.">
-            <style>
-              .hc-lbl   { font-family:"Space Mono",monospace; font-size:11px; fill:#94a0ac; }
-              .hc-pct   { font-family:"Space Mono",monospace; font-size:11px; fill:#e9ebee; font-weight:700; }
-              .hc-track { fill:#1e2830; }
-              .hc-human { fill:#f2b01e; opacity:.45; }
-              .hc-tech  { fill:#4e6070; }
-            </style>
-            <!-- scale = 400px represents 25%; bars = value/25*400 -->
-            <rect x="148" y="8"   width="400" height="14" rx="2" class="hc-track"/>
-            <rect x="148" y="44"  width="400" height="14" rx="2" class="hc-track"/>
-            <rect x="148" y="80"  width="400" height="14" rx="2" class="hc-track"/>
-            <rect x="148" y="116" width="400" height="14" rx="2" class="hc-track"/>
-            <text x="0"   y="22"  class="hc-lbl">STRATEGY</text>
-            <rect x="148" y="8"   width="341" height="14" rx="2" class="hc-human"/>
-            <text x="557" y="22"  class="hc-pct">21.3%</text>
-            <text x="0"   y="58"  class="hc-lbl">ORG CULTURE</text>
-            <rect x="148" y="44"  width="336" height="14" rx="2" class="hc-human"/>
-            <text x="557" y="58"  class="hc-pct">21.0%</text>
-            <text x="0"   y="94"  class="hc-lbl">MANAGEMENT</text>
-            <rect x="148" y="80"  width="334" height="14" rx="2" class="hc-human"/>
-            <text x="557" y="94"  class="hc-pct">20.9%</text>
-            <text x="0"   y="130" class="hc-lbl">TECHNOLOGY</text>
-            <rect x="148" y="116" width="304" height="14" rx="2" class="hc-tech"/>
-            <text x="557" y="130" class="hc-pct">19.0%</text>
-            <text x="148" y="162" font-family="Space Mono,monospace" font-size="9" fill="#5b6672">
-              Sukathong et al., 2021 · structural equation model · n=212 manufacturing SMEs
-            </text>
-          </svg>
-        </figure>
-
-        <span class="scrollcue mono"><span class="ln"></span>read on</span>
-      </div>
-
-      <figure class="hero-right">
-        <img src="assets/img/cases/industry-change/elon-1.jpeg"
-             alt="A person standing between two FANUC industrial robot arms on a factory floor"
-             class="hero-img">
-        <figcaption class="hero-cap">Few symbols of industrial transformation generate stronger reactions — admiration or resistance. That reaction has a name: fear of the unknown. And it's not irrational.</figcaption>
-      </figure>
-
-    </div>
-  </div>
-</section>
-
-<!-- BODY — legible -->
-<section class="legible">
-  <div class="wrap grid">
-    <div class="body-copy">
-      <p class="kicker">The idea this site runs on</p>
-      <p>Walk onto a factory floor and the resistance is everywhere — the operator who won't trust the new system, the team that nods at the new procedure and keeps doing it the old way. It's easy to call that people being difficult. Usually it isn't. They're being asked to change an operation nobody can fully see: processes that live in someone's head, data nobody trusts, output that depends on who's on shift. Changing what's invisible is a gamble, and they know it. <span class="pull">The fear is rational.</span></p>
-      <p>So I don't start with the change. I start by making the operation legible — turning what people do into something visible, shared and repeatable. That's what standardization really is, and it's why it comes first: you can't safely change what you can't see, and you can't automate what you haven't standardized. The technical half has right answers you can buy. The human half — the one that gets the least planning and carries at least as much weight — is where projects are actually won or lost, usually at the seam where a sound system meets the people who never trusted it.</p>
-
-      <figure class="study-chart" aria-label="Proportion chart: Industry 4.0 studies that examined the human side">
-        <figcaption class="chart-title mono">Industry 4.0 implementation studies that examined the human side</figcaption>
-        <svg viewBox="0 0 520 116" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="Of 336 Industry 4.0 manufacturing studies, only 37 examined the human side — 11%. Technology-focused studies: 299.">
-          <style>
-            .sc-lbl  { font-family: "Space Mono", monospace; font-size: 10px; fill: #5d6b78; }
-            .sc-val  { font-family: "Space Mono", monospace; font-size: 10px; fill: #1b212a; font-weight: 700; }
-            .sc-src  { font-family: "Space Mono", monospace; font-size: 9px;  fill: #94a0ac; }
-          </style>
-          <!-- Human side: 37/336 = 11% → 11% of 380px = 42px -->
-          <text x="0"   y="22"  class="sc-lbl">HUMAN SIDE</text>
-          <rect x="128" y="8"   width="380" height="14" rx="2" fill="#e8ebe0" opacity=".7"/>
-          <rect x="128" y="8"   width="42"  height="14" rx="2" fill="#b97f08" opacity=".75"/>
-          <text x="175" y="22"  class="sc-val">37 · 11%</text>
-          <!-- Technology: 299/336 = 89% → 338px -->
-          <text x="0"   y="58"  class="sc-lbl">TECHNOLOGY</text>
-          <rect x="128" y="44"  width="380" height="14" rx="2" fill="#e8ebe0" opacity=".7"/>
-          <rect x="128" y="44"  width="338" height="14" rx="2" fill="#94a0ac" opacity=".6"/>
-          <text x="340" y="58"  class="sc-val" fill="#f6f7f8">299 · 89%</text>
-          <!-- source -->
-          <text x="0"   y="84"  class="sc-src">Of 336 Industry 4.0 manufacturing implementation studies,</text>
-          <text x="0"   y="100" class="sc-src">only 37 examined the human side · Reiman et al., 2021</text>
-        </svg>
-      </figure>
-    </div>
-
-    <!-- side panels / evidence rail -->
-    <aside class="rail" aria-label="Evidence">
-      <div class="rail-h">// what the research says</div>
-
-      <div class="card">
-        <p>In manufacturing tech adoption, the organizational factors outrank the technology itself.</p>
-        <div class="chips">
-          <span class="chip">STRATEGY <b>21.3%</b></span>
-          <span class="chip">ORG <b>21.0%</b></span>
-          <span class="chip">MGMT <b>20.9%</b></span>
-          <span class="chip">TECH <b>19.0%</b></span>
+        <p class="eyebrow">Ingeniería industrial · <b>Facundo Luluaga</b></p>
+        <h1 id="h-portada">Hacer visible la operación <span class="dim">antes de cambiarla.</span></h1>
+        <p class="lede">Ingeniería industrial para optimizar procesos, calidad y desempeño operativo. Primero se entiende cómo funciona de verdad el proceso; después se estandariza, se mide y, si corresponde, se automatiza.</p>
+        <p class="hero-focus">Foco inicial: empresas proveedoras de la minería en San Juan, Argentina, y otras operaciones industriales.</p>
+        <div class="hero-ctas">
+          <a class="close-cta" href="mailto:fluluaga@bessosystems.com">Escribir a BESSÓ</a>
+          <a class="ghost-cta" href="#servicios">Ver servicios</a>
         </div>
-        <div class="src">Sukathong et al., 2021 · SEM · n=212 SMEs</div>
       </div>
 
-      <div class="card">
-        <p>The famous “70% of change fails” figure has no valid empirical basis — the sources just cite each other.</p>
-        <div class="src">Hughes, 2011 · J. of Change Management</div>
-      </div>
+      <aside class="hero-list" aria-labelledby="h-senales">
+        <h2 id="h-senales" class="mono">Señales habituales</h2>
+        <ul>
+          <li>Indicadores en verde y costes que no cuadran.</li>
+          <li>La calidad depende de quién esté de turno.</li>
+          <li>Procedimientos que existen pero no se aplican en el puesto.</li>
+          <li>Datos que llegan tarde para decidir.</li>
+          <li>Equipos o sistemas nuevos que la planta no termina de adoptar.</li>
+        </ul>
+      </aside>
 
-      <div class="card">
-        <p>Of 336 Industry&nbsp;4.0 manufacturing studies, only 37 examined the human side at all.</p>
-        <div class="chips"><span class="chip">37 / 336</span></div>
-        <div class="src">Reiman et al., 2021 · scoping review</div>
-      </div>
-
-      <div class="card">
-        <p>Whether improvements stick is decided 9–18 months out — the window almost no one keeps measuring.</p>
-        <div class="src">Glover et al., 2011 · 65 Kaizen events</div>
-      </div>
-
-      <p class="rail-note">Not “people matter, technology doesn’t.” The two interact — and most failures happen at the seam between them.</p>
-    </aside>
+    </div>
   </div>
 </section>
 
-<!-- TRIGGER — frontier -->
-<section class="trigger">
+<!-- SERVICIOS -->
+<section class="home-sec" id="servicios" aria-labelledby="h-servicios">
   <div class="wrap">
-    <h2>So how do you make an operation legible — and keep it that way?</h2>
-    <p class="sub">Three ways into the same idea. Pick where you want to start.</p>
-    <div class="paths">
-      <a class="path" href="knowledge/">
-        <span class="no">01 · the thinking</span>
-        <div class="t">Knowledge</div>
-        <div class="d">The frameworks behind the method — Cynefin, the 70% myth, why tacit knowledge resists the binder.</div>
-        <span class="go mono">Read the theory →</span>
+    <p class="sec-lbl">Servicios propuestos</p>
+    <h2 class="home-h" id="h-servicios">Tres formas de empezar</h2>
+    <div class="grid3">
+      <article class="sitem svc">
+        <span class="svc-num mono">01</span>
+        <h3>Diagnóstico y mejora de procesos</h3>
+        <p>Relevamiento en planta del proceso tal como funciona: flujo, tiempos, cuellos de botella y desperdicios. Termina en un estado objetivo medible y un orden de prioridades.</p>
+      </article>
+      <article class="sitem svc">
+        <span class="svc-num mono">02</span>
+        <h3>Estandarización, calidad y documentación</h3>
+        <p>Procedimientos e instrucciones acordados con quienes hacen el trabajo y disponibles en el puesto. Análisis de causa raíz y seguimiento de las acciones hasta comprobar el resultado.</p>
+      </article>
+      <article class="sitem svc">
+        <span class="svc-num mono">03</span>
+        <h3>Datos e indicadores de gestión</h3>
+        <p>Indicadores definidos a partir de las decisiones que tienen que apoyar —disponibilidad, capacidad, consumo por unidad— y alimentados con los datos que la operación ya genera.</p>
+      </article>
+    </div>
+    <p class="home-note"><b>Automatización:</b> se evalúa en cada proyecto, una vez que el proceso está estandarizado y medido.</p>
+  </div>
+</section>
+
+<!-- TRAYECTORIA — professional experience, not BESSÓ clients -->
+<section class="home-sec alt" id="trayectoria" aria-labelledby="h-trayectoria">
+  <div class="wrap">
+    <p class="sec-lbl">Trayectoria profesional</p>
+    <h2 class="home-h" id="h-trayectoria">Experiencia en planta</h2>
+    <p class="home-sub">Trabajos realizados por Facundo Luluaga en empleos anteriores. No son proyectos de BESSÓ y no se nombran las empresas.</p>
+    <div class="grid3">
+      <article class="sitem xp-item">
+        <p class="meta mono">Electrodomésticos y electrónica · línea de alta variedad</p>
+        <h3>Instrucciones de trabajo en el puesto</h3>
+        <p>Las instrucciones pasaron de carpetas en papel a pantallas en cada sección de la línea, actualizadas al cambiar el método. Los operarios empezaron a usarlas para identificar repuestos y a señalar la documentación incorrecta.</p>
+      </article>
+      <article class="sitem xp-item">
+        <p class="meta mono">Electrodomésticos y electrónica · celda robotizada</p>
+        <h3>Una celda que la planta pudiera operar</h3>
+        <p>Layout, programación del robot, zona de seguridad y formación de operarios, con un objetivo más allá de "que funcione": que el equipo supiera operarla, recuperarla ante una parada y cambiarla de producto.</p>
+      </article>
+      <article class="sitem xp-item">
+        <p class="meta mono">Materiales de construcción · gestión energética</p>
+        <h3>Energía e indicadores de producción</h3>
+        <p>Trabajo en el marco de ISO 50001: revisión energética e indicadores de desempeño energético. Leídos junto con los indicadores de producción, mostraron pérdidas por retrabajo que el OEE no registraba.</p>
+      </article>
+    </div>
+    <p class="home-link"><a href="cases/" hreflang="en">Casos detallados <span class="lang">(EN)</span> →</a></p>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="trigger" id="metodo" aria-labelledby="h-metodo">
+  <div class="wrap">
+    <h2 id="h-metodo">Cómo se trabaja</h2>
+    <p class="sub">Un orden simple: no se cambia lo que todavía no se ve.</p>
+    <ol class="paths steps">
+      <li class="path">
+        <span class="no">01</span>
+        <div class="t">Ver</div>
+        <div class="d">Ir a planta y medir el proceso como es, no como está escrito.</div>
+      </li>
+      <li class="path">
+        <span class="no">02</span>
+        <div class="t">Ordenar</div>
+        <div class="d">Acordar el estándar con quienes hacen el trabajo y hacerlo visible donde se usa.</div>
+      </li>
+      <li class="path">
+        <span class="no">03</span>
+        <div class="t">Mejorar y automatizar</div>
+        <div class="d">Avanzar por incrementos pequeños y comprobar cada paso antes del siguiente.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- RECURSOS — existing English pages -->
+<section class="home-sec" id="recursos" aria-labelledby="h-recursos">
+  <div class="wrap">
+    <p class="sec-lbl">Recursos <span class="lang">(en inglés)</span></p>
+    <h2 class="home-h" id="h-recursos">Para profundizar</h2>
+    <div class="grid3">
+      <a class="sitem res" href="knowledge/" hreflang="en">
+        <h3>Knowledge <span class="lang">(EN)</span></h3>
+        <p>Los marcos detrás del método: Cynefin, estandarizar antes de automatizar, indicadores que engañan.</p>
       </a>
-      <a class="path" href="toolbox/">
-        <span class="no">02 · the tools</span>
-        <div class="t">Toolbox</div>
-        <div class="d">Make one thing measurable right now — takt time, OEE, line capacity. No sign-up.</div>
-        <span class="go mono">Open the tools →</span>
+      <a class="sitem res" href="toolbox/" hreflang="en">
+        <h3>Toolbox <span class="lang">(EN)</span></h3>
+        <p>Calculadoras en el navegador: OEE, tiempo takt, capacidad y consumo energético por unidad.</p>
       </a>
-      <a class="path" href="Lab/">
-        <span class="no">03 · what's next</span>
-        <div class="t">AI on the floor — Lab</div>
-        <div class="d">What AI actually changes once the work is legible, and what stays human.</div>
-        <span class="go mono">See the Lab →</span>
+      <a class="sitem res" href="Lab/" hreflang="en">
+        <h3>Lab <span class="lang">(EN)</span></h3>
+        <p>Ideas sobre IA aplicada a la observación en planta. Conceptos ilustrativos, no sistemas implantados.</p>
       </a>
     </div>
   </div>
 </section>
+
+<!-- CONTACTO -->
+<section class="close" id="contacto" aria-labelledby="h-contacto">
+  <div class="wrap">
+    <div>
+      <h2 id="h-contacto">¿Un proceso que no termina de cerrar?</h2>
+      <p>Escribir con el contexto y el problema concreto. Un planteamiento claro permite una respuesta útil.</p>
+    </div>
+    <a class="close-cta" href="mailto:fluluaga@bessosystems.com">fluluaga@bessosystems.com</a>
+  </div>
+</section>
+
+</main>
 
 <footer class="foot">
   <div class="wrap">
-    <span>BESSÓ Systems — process engineering &amp; digital operations</span>
-    <span><a href="https://linkedin.com/in/facundo-luluaga-quo/" target="_blank" rel="noopener">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="contact/">Contact</a></span>
+    <span>BESSÓ Systems — ingeniería de procesos y operaciones</span>
+    <span><a href="https://linkedin.com/in/facundo-luluaga-quo/" target="_blank" rel="noopener">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="#contacto">Contacto</a></span>
   </div>
 </footer>
 

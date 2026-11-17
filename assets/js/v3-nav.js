@@ -9,11 +9,14 @@
 
   var label = btn.querySelector('.nav-toggle-label');
   var desktop = window.matchMedia('(min-width: 681px)');
+  // Optional per-page labels (e.g. Spanish Home); English by default.
+  var labelOpen = btn.getAttribute('data-label-open') || 'Close';
+  var labelClosed = btn.getAttribute('data-label-closed') || 'Menu';
 
   function setOpen(open) {
     bar.classList.toggle('nav-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (label) label.textContent = open ? labelOpen : labelClosed;
   }
 
   bar.classList.add('nav-js');
@@ -33,6 +36,11 @@
 
   document.addEventListener('click', function (e) {
     if (bar.classList.contains('nav-open') && !bar.contains(e.target)) setOpen(false);
+  });
+
+  // In-page anchors (#section) don't reload the page: close the menu explicitly.
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) setOpen(false);
   });
 
   nav.addEventListener('focusout', function (e) {
