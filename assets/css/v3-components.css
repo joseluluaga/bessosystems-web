@@ -1446,13 +1446,6 @@
 /* ── Home (ES) — typographic hero, services, experience, steps, resources ──
    Reuses tokens and existing blocks (.hero, .sitem, .paths, .close);
    breakpoints live in v3-responsive.css. */
-.hero-focus {
-  margin: 16px 0 0;
-  max-width: 54ch;
-  font-size: 14.5px;
-  color: var(--muted);
-}
-
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -1609,6 +1602,14 @@ a.res:hover {
   padding: 0;
 }
 
+.paths.steps {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
 .steps .path:hover {
   transform: none;
   border-color: var(--line);
@@ -1622,27 +1623,25 @@ a.res:hover {
 }
 
 .brand-note {
-  margin-top: 40px;
-  padding-top: 24px;
+  margin-top: 44px;
+  padding: 26px 0 0;
   border-top: 1px solid var(--line);
   max-width: 68ch;
 }
 
 .brand-note h3 {
-  margin: 0 0 8px;
-  font-family: "Space Mono", monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin: 0 0 10px;
+  font-size: clamp(18px, 2.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -.005em;
+  color: var(--text);
 }
 
 .brand-note p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #aeb8c2;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #c3ccd5;
 }
 
 .close p a.mail {
