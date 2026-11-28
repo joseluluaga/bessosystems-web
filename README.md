@@ -1,6 +1,6 @@
 # bessosystems-web
 
-Sitio estático de **bessosystems.com**: HTML, CSS y JS sin build, sin dependencias y sin gestor de paquetes.
+Sitio estático de **bessosystems.com** (marca visible: **BASSÓ Systems**; el dominio sigue siendo bessosystems.com): HTML, CSS y JS sin build, sin dependencias y sin gestor de paquetes.
 
 > Este README se publica junto con el sitio (GitHub Pages sirve todo el repositorio). No pongas aquí nada privado.
 
@@ -8,14 +8,18 @@ Sitio estático de **bessosystems.com**: HTML, CSS y JS sin build, sin dependenc
 
 | Ruta | Contenido |
 |---|---|
-| `index.html`, `about/`, `cases/`, `knowledge/`, `toolbox/`, `Lab/` | Páginas con el diseño v3 |
-| `cases/{manufacturing,energy,automation}.html`, `knowledge/{diagnose,scada-mes,shopfloor-a3}.html`, `contact/` | Páginas de la v1.5 (diseño anterior), pendientes de migrar |
+| `index.html` | Home en castellano (diseño propio: `assets/css/basso-home.css`, `assets/js/basso-home.js`) |
+| `assets/js/contacto.js` | **Único lugar** con el número de WhatsApp y el mensaje inicial; si el número falta, los botones no se muestran |
+| `cases/`, `knowledge/`, `toolbox/`, `Lab/` | Recursos en inglés con el diseño v3 (enlazados desde el pie de la Home) |
+| `cases/{manufacturing,energy,automation}.html`, `knowledge/{diagnose,scada-mes,shopfloor-a3}.html` | Recursos con el diseño v1.5, pendientes de migrar |
+| `about/`, `contact/` | Páginas mínimas que llevan a `/#sobre` y `/#contacto` (se conservan las URL) |
+| `favicon.ico`, `assets/img/favicon.svg`, `sitemap.xml`, `robots.txt` | Favicon de la marca y SEO básico sobre `https://bessosystems.com` |
 | `assets/css/v3-style.css` | Punto de entrada v3: importa `tokens → base → layout → components → responsive` |
 | `assets/css/v3-responsive.css` | Breakpoints y menú móvil. **Va último**, para que sus reglas ganen a las de `components` |
 | `assets/js/v3-nav.js` | Menú móvil v3 (mejora progresiva: sin JS, los enlaces quedan visibles) |
 | `assets/js/calc.js` | Calculadoras de Toolbox |
 | `assets/css/legacy/`, `assets/js/legacy/` | CSS/JS de la v1.5 (commit `6f3c502`) que usan las páginas antiguas. Se eliminan al migrarlas |
-| `assets/img/` | Imágenes (`about/`, `knowledge/cynefin/`, `cases/...`) |
+| `assets/img/` | Imágenes (`home/`, `knowledge/cynefin/`, …). Créditos y licencias de `home/` en la propia Home |
 | `*-mockup.html`, `*-content.md`, `README_for_claude_code*.md` | Material de trabajo. **Hoy se publica**; ver "Pendiente" |
 | `CNAME` | Dominio personalizado `bessosystems.com` |
 
@@ -76,7 +80,7 @@ Flujo previsto: trabajar en una rama → verificar → merge a `main` → push.
 
 - `www.bessosystems.com` no resuelve.
 - No hay `.nojekyll`: Pages procesa el sitio con Jekyll, que también publica cada `.md` como `.html`.
-- El material de trabajo y 77 imágenes fuente sin uso se publican (y el repositorio es público).
+- El material de trabajo y las imágenes fuente sin uso se publican (y el repositorio es público). Su retiro está pendiente de decisión; el historial no se reescribe.
 - `Lab/` en mayúscula: `/lab/` da 404.
 - Las páginas v1.5 usan otra navegación y otro diseño.
-- No hay favicon.
+- Correo de contacto: diferido; la web usa WhatsApp.
