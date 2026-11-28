@@ -1442,3 +1442,226 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Home (ES) — typographic hero, services, experience, steps, resources ──
+   Reuses tokens and existing blocks (.hero, .sitem, .paths, .close);
+   breakpoints live in v3-responsive.css. */
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.ghost-cta {
+  text-decoration: none;
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.ghost-cta:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-list {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 22px 22px 8px;
+}
+
+.hero-list h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #c3ccd5;
+}
+
+.hero-list li:last-child {
+  border-bottom: 0;
+}
+
+.home-sec {
+  background: var(--paper);
+  color: var(--text-ink);
+}
+
+.home-sec.alt {
+  background: var(--paper-2);
+}
+
+.home-sec .wrap {
+  max-width: var(--maxw-wide);
+  padding: 60px 24px 62px;
+}
+
+.home-h {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.home-sub {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  font-size: 14.5px;
+  color: var(--muted-ink);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.svc {
+  border-left-color: var(--accent);
+}
+
+.svc-num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--accent-deep);
+}
+
+.xp-item .meta {
+  margin: 0 0 10px;
+}
+
+.home-note {
+  margin: 22px 0 0;
+  font-size: 14px;
+  color: var(--muted-ink);
+}
+
+.home-note b {
+  color: var(--text-ink);
+}
+
+.home-link {
+  margin: 22px 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+}
+
+.home-link a {
+  color: var(--text-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
+.home-link a:hover {
+  color: var(--accent-deep);
+}
+
+a.res {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .18s;
+}
+
+a.res:hover {
+  border-left-color: var(--accent);
+}
+
+.lang {
+  font-family: "Space Mono", monospace;
+  font-size: .78em;
+  font-weight: 400;
+  color: var(--muted-ink);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+}
+
+.paths.steps {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
+.steps .path:hover {
+  transform: none;
+  border-color: var(--line);
+  background: var(--ink-soft);
+}
+
+.home-sec[id],
+.trigger[id],
+.close[id] {
+  scroll-margin-top: 12px;
+}
+
+.brand-note {
+  margin-top: 44px;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 68ch;
+}
+
+.brand-note h3 {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 2.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -.005em;
+  color: var(--text);
+}
+
+.brand-note p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #c3ccd5;
+}
+
+.close p a.mail {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.close p a.mail:hover {
+  color: var(--accent);
+}
+
+.case-origin {
+  margin: 16px 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}

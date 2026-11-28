@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+  <link rel="canonical" href="https://bessosystems.com/knowledge/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BESSÓ Systems — Frames for reading industrial operations: Cynefin, legibility, tacit knowledge, metrics that lie, sociotechnical seam, resistance as information.">
-<title>BESSÓ Systems — Knowledge</title>
+<meta name="description" content="BASSÓ Systems — Frames for reading industrial operations: Cynefin, legibility, tacit knowledge, metrics that lie, sociotechnical seam, resistance as information.">
+<title>BASSÓ Systems — Knowledge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -14,10 +16,11 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="../">BESSÓ <span>Systems</span></a>
-    <nav class="nav" aria-label="Primary">
+    <a class="brand" href="../">BASSÓ <span>Systems</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
       <a href="../cases/">Cases</a><a href="../knowledge/" class="active">Knowledge</a><a href="../Lab/">Lab</a>
-      <a href="../toolbox/">Toolbox</a><a href="../about/">About</a>
+      <a href="../toolbox/">Toolbox</a><a href="../#sobre" lang="es">Sobre BASSÓ</a>
     </nav>
   </div>
 </header>
@@ -44,7 +47,7 @@
       <div class="graphic" style="padding:0;overflow:hidden">
         <div id="cynefin-map-wrap">
 <svg width="100%" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cynefin-title cynefin-desc" style="display:block">
-  <title id="cynefin-title">BESSÓ Systems — Cynefin Operational Map</title>
+  <title id="cynefin-title">BASSÓ Systems — Cynefin Operational Map</title>
   <desc id="cynefin-desc">Interactive Cynefin map — click a domain to see its detail card.</desc>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -97,7 +100,7 @@
       .c-domain-group:hover .c-domain-accent{opacity:1;transform:translateY(-4px)}
       .c-domain-group:hover .c-domain-title{fill:#0E151C}
       .c-domain-group:hover .c-icon-line{stroke:#D99A18;opacity:1}
-      .c-domain-group:focus,.c-center-domain:focus{outline:none}
+      .c-domain-group:focus{outline:none}
       .c-domain-accent{opacity:.48;transition:220ms ease;transform-box:fill-box;transform-origin:center}
       .c-domain-title{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:34px;font-weight:760;letter-spacing:2.6px;fill:#111820}
       .c-domain-subtitle{font-family:"Space Mono",ui-monospace,monospace;font-size:16px;font-weight:620;letter-spacing:.4px;fill:#5B6875}
@@ -245,33 +248,47 @@
   </g>
 </svg>
         </div>
-        <img id="cynefin-detail" src="" alt="" style="display:none;width:100%;height:auto;cursor:pointer;border-radius:10px">
+        <img id="cynefin-detail" alt="" role="button" tabindex="0" title="Back to the diagram" style="display:none;width:100%;height:auto;cursor:pointer;border-radius:10px">
       </div>
       <script>
         (function(){
           var imgs = {
-            complex:     '../Assets/Knowledge/besso_cynefin_domain_assets_en/besso_cynefin_complex_domain.png',
-            complicated: '../Assets/Knowledge/besso_cynefin_domain_assets_en/besso_cynefin_complicated_domain.png',
-            clear:       '../Assets/Knowledge/besso_cynefin_domain_assets_en/besso_cynefin_clear_domain.png',
-            chaotic:     '../Assets/Knowledge/besso_cynefin_domain_assets_en/besso_cynefin_chaotic_domain.png',
-            disorder:    '../Assets/Knowledge/besso_cynefin_domain_assets_en/besso_cynefin_disorder_domain.png'
+            complex:     '../assets/img/knowledge/cynefin/cynefin-complex.png',
+            complicated: '../assets/img/knowledge/cynefin/cynefin-complicated.png',
+            clear:       '../assets/img/knowledge/cynefin/cynefin-clear.png',
+            chaotic:     '../assets/img/knowledge/cynefin/cynefin-chaotic.png',
+            disorder:    '../assets/img/knowledge/cynefin/cynefin-disorder.png'
           };
           var wrap   = document.getElementById('cynefin-map-wrap');
           var detail = document.getElementById('cynefin-detail');
           ['complex','complicated','clear','chaotic','disorder'].forEach(function(key){
             var el = document.getElementById('domain-' + key);
             if(!el) return;
-            el.addEventListener('click', function(e){
+            el.setAttribute('role', 'button');
+            el.setAttribute('aria-label', 'Show the ' + key + ' domain in detail');
+            function open(e){
               e.preventDefault();
               detail.src = imgs[key];
-              detail.alt = key;
+              detail.alt = 'Cynefin, ' + key + ' domain in detail. Activate to return to the diagram.';
+              detail.dataset.from = key;
               wrap.style.display = 'none';
               detail.style.display = 'block';
+              detail.focus();
+            }
+            el.addEventListener('click', open);
+            el.addEventListener('keydown', function(e){
+              if (e.key === 'Enter' || e.key === ' ') open(e);
             });
           });
-          detail.addEventListener('click', function(){
+          function closeDetail(){
             detail.style.display = 'none';
             wrap.style.display = 'block';
+            var back = document.getElementById('domain-' + detail.dataset.from);
+            if (back) back.focus();
+          }
+          detail.addEventListener('click', closeDetail);
+          detail.addEventListener('keydown', function(e){
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); closeDetail(); }
           });
         })();
       </script>
@@ -707,10 +724,11 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>BESSÓ Systems — process engineering &amp; digital operations</span>
-    <span><a href="../about/">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="../about/">Contact</a></span>
+    <span>BASSÓ Systems — process engineering &amp; digital operations</span>
+    <span><a href="../#contacto" lang="es">Contacto</a></span>
   </div>
 </footer>
 
+<script src="../assets/js/v3-nav.js"></script>
 </body>
 </html>
