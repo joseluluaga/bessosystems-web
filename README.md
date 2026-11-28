@@ -20,8 +20,8 @@ Sitio estático de **bessosystems.com** (marca visible: **BASSÓ Systems**; el d
 | `assets/js/calc.js` | Calculadoras de Toolbox |
 | `assets/css/legacy/`, `assets/js/legacy/` | CSS/JS de la v1.5 (commit `6f3c502`) que usan las páginas antiguas. Se eliminan al migrarlas |
 | `assets/img/` | Imágenes (`home/`, `knowledge/cynefin/`, …). Créditos y licencias de `home/` en la propia Home |
-| `*-mockup.html`, `*-content.md`, `README_for_claude_code*.md` | Material de trabajo. **Hoy se publica**; ver "Pendiente" |
 | `CNAME` | Dominio personalizado `bessosystems.com` |
+| `.nojekyll` | Pages sirve los archivos tal cual, sin procesarlos con Jekyll (el sitio no usa front matter ni Liquid) |
 
 Convenciones:
 - Rutas en minúsculas y sin espacios (excepción: `Lab/`, ver "Pendiente"). GitHub Pages distingue mayúsculas; Windows no.
@@ -79,8 +79,7 @@ Flujo previsto: trabajar en una rama → verificar → merge a `main` → push.
 ## Pendiente
 
 - `www.bessosystems.com` no resuelve.
-- No hay `.nojekyll`: Pages procesa el sitio con Jekyll, que también publica cada `.md` como `.html`.
-- El material de trabajo y las imágenes fuente sin uso se publican (y el repositorio es público). Su retiro está pendiente de decisión; el historial no se reescribe.
+- El material de trabajo y las imágenes sin uso se retiraron del sitio; siguen en el historial del repositorio público (no se reescribe).
 - `Lab/` en mayúscula: `/lab/` da 404.
 - Las páginas v1.5 usan otra navegación y otro diseño.
 - Correo de contacto: diferido; la web usa WhatsApp.
